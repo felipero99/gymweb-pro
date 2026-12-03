@@ -1119,13 +1119,13 @@ function updateTabsProgress(){
 function setLbl(s){ return s===0 ? "TOP" : "B"+s; }
 function repRange(dose){
   const d=String(dose);
-  if(/\d\s*s/.test(d)) return null;            // series por tiempo (planchas)
+  if(/×\s*\d+\s*s\b/.test(d)) return null;            // series por tiempo (planchas)
   const m=d.match(/×\s*(\d+)(?:\s*[–-]\s*(\d+))?/);
   return m ? Number(m[2]||m[1]) : null;
 }
-const exMode = ex => Object.values(ex.lv||{}).some(l=>/\d\s*s\b/.test(l.dose)) ? "time" : ex.bw ? "bw" : "w";
+const exMode = ex => Object.values(ex.lv||{}).some(l=>/×\s*\d+\s*s\b/.test(l.dose)) ? "time" : ex.bw ? "bw" : "w";
 const exById = id => { for(const d of PLAN) for(const e of d.exercises) if(e.id===id) return e; return null; };
-const secTarget = dose => { const m=String(dose).match(/(\d+)\s*s\b/); return m ? Number(m[1]) : null; };
+const secTarget = dose => { const m=String(dose).match(/×\s*(\d+)\s*s\b/); return m ? Number(m[1]) : null; };
 const nums = v => (String(v??"").match(/\d+(?:\.\d+)?/g)||[]).map(Number);
 function progressHint(ex, L, el){
   el.className="progHint"; el.innerHTML="";
