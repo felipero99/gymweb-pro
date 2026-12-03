@@ -1,0 +1,11 @@
+# Gradle / Android
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Animaciones de terceros: no se publican (ver README)
+app/src/main/assets/img/
