@@ -1,6 +1,18 @@
 # GymWeb Pro
 
+<p>
+  <img src="capturas/1-entreno.jpg" width="180" alt="Rutina del día">
+  <img src="capturas/2-ejercicio.jpg" width="180" alt="Tarjeta de ejercicio con top set y back-off">
+  <img src="capturas/3-progreso.jpg" width="180" alt="Gráficas de top set y back-off">
+  <img src="capturas/4-cardio.jpg" width="180" alt="Caminadora a inclinación 15">
+  <img src="capturas/5-historial.jpg" width="180" alt="Historial de caminatas y recomendaciones">
+</p>
+
 App de gimnasio para Android. Toda la interfaz es una página web (`app/src/main/assets/index.html`) dentro de un `WebView`, con dos puentes nativos: un temporizador que avisa aunque la pantalla esté apagada y una copia privada de los registros en el teléfono.
+
+## Descargar
+
+El APK de la última versión está en [Releases](https://github.com/felipero99/gymweb-pro/releases/latest). Está firmado con una clave de depuración, así que Android pedirá permitir la instalación de apps de origen desconocido. Si ya tienes una versión firmada con la misma clave, se instala encima sin perder tus registros.
 
 ## Qué hace
 
@@ -25,7 +37,7 @@ Los registros se guardan solo en el teléfono, en libras (lb). No se envían a n
 
 ## Imágenes de los ejercicios
 
-Las animaciones son de terceros (FitnessProgramer, Fitcron, SmartWorkout, LoadMuscle) y **no se incluyen en este repositorio**. Los enlaces de cada una están en `MEDIA`, dentro de `index.html`.
+Las animaciones son de terceros (FitnessProgramer, Fitcron, SmartWorkout, LoadMuscle), con sus respectivos derechos. **No se incluyen en el código de este repositorio**; el APK de Releases sí las lleva dentro para uso personal. Los enlaces de cada una están en `MEDIA`, dentro de `index.html`.
 
 La app usa primero `img/<id>.webp` y, si no existe, el enlace. El manifiesto no pide permiso de internet, así que dentro del APK los enlaces no cargan. Para ver las imágenes en el teléfono, descárgalas con esos nombres en `app/src/main/assets/img/` antes de compilar. En el navegador, los enlaces sí funcionan.
 
